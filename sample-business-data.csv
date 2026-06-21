@@ -1,0 +1,25 @@
+Date,Region,Department,Category,Product,Customer,Revenue,Profit,Expenses,Units
+2025-01-05,North,Sales,Software,InsightFlow Pro,Acme Retail,12500,4200,8300,25
+2025-01-12,West,Marketing,Services,Dashboard Setup,Northwind Traders,8400,2600,5800,12
+2025-02-03,South,Sales,Hardware,Analytics Terminal,Contoso Ltd,15600,5100,10500,18
+2025-02-18,East,Operations,Software,InsightFlow Pro,Fabrikam Inc,13200,4500,8700,22
+2025-03-08,North,Sales,Services,Forecast Consulting,Acme Retail,9800,3500,6300,10
+2025-03-21,West,Marketing,Software,InsightFlow Teams,Adventure Works,17700,6900,10800,30
+2025-04-04,South,Operations,Hardware,Analytics Terminal,Contoso Ltd,14900,4800,10100,17
+2025-04-19,East,Sales,Software,InsightFlow Pro,Northwind Traders,16800,6400,10400,28
+2025-05-07,North,Marketing,Services,Dashboard Setup,Fabrikam Inc,9200,3100,6100,14
+2025-05-25,West,Sales,Software,InsightFlow Teams,Adventure Works,20100,8200,11900,34
+2025-06-09,South,Operations,Services,Forecast Consulting,Acme Retail,11300,3900,7400,11
+2025-06-23,East,Sales,Hardware,Analytics Terminal,Contoso Ltd,18400,6100,12300,21
+2025-07-06,North,Sales,Software,InsightFlow Pro,Fabrikam Inc,19100,7600,11500,31
+2025-07-20,West,Marketing,Services,Dashboard Setup,Northwind Traders,10400,3600,6800,16
+2025-08-11,South,Sales,Software,InsightFlow Teams,Adventure Works,22300,9100,13200,38
+2025-08-28,East,Operations,Hardware,Analytics Terminal,Contoso Ltd,17600,5700,11900,20
+2025-09-13,North,Sales,Services,Forecast Consulting,Acme Retail,12800,4700,8100,13
+2025-09-29,West,Sales,Software,InsightFlow Pro,Fabrikam Inc,21400,8800,12600,35
+2025-10-10,South,Marketing,Software,InsightFlow Teams,Northwind Traders,23600,9700,13900,40
+2025-10-24,East,Sales,Hardware,Analytics Terminal,Contoso Ltd,19800,6900,12900,23
+2025-11-08,North,Operations,Services,Dashboard Setup,Adventure Works,11700,4100,7600,18
+2025-11-22,West,Sales,Software,InsightFlow Pro,Acme Retail,24800,10400,14400,41
+2025-12-05,South,Sales,Software,InsightFlow Teams,Fabrikam Inc,27100,11600,15500,46
+2025-12-19,East,Marketing,Services,Forecast Consulting,Northwind Traders,14600,5300,9300,15

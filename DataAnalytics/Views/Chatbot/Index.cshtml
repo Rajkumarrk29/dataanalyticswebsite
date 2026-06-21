@@ -1,0 +1,46 @@
+@using DataAnalytics.Models
+@{
+    ViewData["Title"] = "AI Chatbot";
+    var datasets = (IReadOnlyList<Dataset>)ViewBag.Datasets;
+    var history = (IReadOnlyList<ChatHistory>)ViewBag.History;
+}
+
+<section class="content-grid">
+    <div class="panel">
+        <div class="panel-heading"><h2>Ask Your Data</h2></div>
+        <div class="row g-3">
+            <div class="col-md-5">
+                <select id="datasetId" class="form-select">
+                    @foreach (var dataset in datasets) { <option value="@dataset.Id">@dataset.Name</option> }
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="input-group">
+                    <input id="question" class="form-control" placeholder="Which region performs best?" />
+                    <button id="ask" class="btn btn-primary" type="button">Ask</button>
+                </div>
+            </div>
+        </div>
+        <div id="answer" class="chat-answer mt-4">Answers will appear here.</div>
+    </div>
+    <div class="panel">
+        <div class="panel-heading"><h2>Recent Questions</h2></div>
+        <div class="insight-list">
+            @foreach (var item in history)
+            {
+                <article><strong>@item.Question</strong><span>@item.Answer</span></article>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $('#ask').on('click', async function () {
+            const body = new URLSearchParams({ datasetId: $('#datasetId').val(), question: $('#question').val() });
+            const response = await fetch('/Chatbot/Ask', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+            const data = await response.json();
+            $('#answer').text(data.answer);
+        });
+    </script>
+}

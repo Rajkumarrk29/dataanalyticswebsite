@@ -1,0 +1,26 @@
+@using DataAnalytics.Models
+@{
+    ViewData["Title"] = "Admin";
+    var auditLogs = (IReadOnlyList<AuditLog>)ViewBag.AuditLogs;
+}
+
+<section class="kpi-grid">
+    <div class="kpi-card"><span>Users</span><strong>@ViewBag.Users</strong></div>
+    <div class="kpi-card"><span>Datasets</span><strong>@ViewBag.Datasets</strong></div>
+    <div class="kpi-card"><span>Reports</span><strong>@ViewBag.Reports</strong></div>
+    <div class="kpi-card"><span>Subscriptions</span><strong>Ready</strong></div>
+    <div class="kpi-card"><span>SignalR</span><strong>Planned</strong></div>
+</section>
+
+<section class="panel mt-4">
+    <div class="panel-heading"><h2>Audit Logs</h2></div>
+    <table class="table">
+        <thead><tr><th>Event</th><th>Entity</th><th>Details</th><th>Time</th></tr></thead>
+        <tbody>
+        @foreach (var log in auditLogs)
+        {
+            <tr><td>@log.EventType</td><td>@log.EntityName</td><td>@log.Details</td><td>@log.CreatedAtUtc.ToLocalTime().ToString("g")</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

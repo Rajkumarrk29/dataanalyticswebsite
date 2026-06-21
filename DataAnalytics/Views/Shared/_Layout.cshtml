@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InsightFlow AI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">IF</span>
+                <span>InsightFlow AI</span>
+            </a>
+            <nav class="nav flex-column gap-1">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a>
+                <a class="nav-link" asp-controller="Datasets" asp-action="Index">Datasets</a>
+                <a class="nav-link" asp-controller="Analytics" asp-action="Index">Analytics</a>
+                <a class="nav-link" asp-controller="Chatbot" asp-action="Index">AI Chatbot</a>
+                <a class="nav-link" asp-controller="Reports" asp-action="Index">Reports</a>
+                <a class="nav-link" asp-controller="Admin" asp-action="Index">Admin</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-sm btn-outline-light w-100" id="themeToggle" type="button">Toggle theme</button>
+            </div>
+        </aside>
+        <main class="main-panel">
+            <header class="topbar">
+                <div>
+                    <div class="text-muted small">Business Intelligence Workspace</div>
+                    <h1>@(ViewData["PageTitle"] ?? ViewData["Title"] ?? "Dashboard")</h1>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="user-chip">@User.Identity.Name</span>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button class="btn btn-outline-secondary btn-sm" type="submit">Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Account" asp-action="Login">Login</a>
+                        <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Register">Register</a>
+                    }
+                </div>
+            </header>
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success">@success</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger">@error</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

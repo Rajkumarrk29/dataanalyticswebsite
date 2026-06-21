@@ -1,0 +1,40 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build and publish output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Pp]ublish/
+
+## Logs
+Logs/
+*.log
+
+## Runtime generated files
+DataAnalytics/wwwroot/uploads/
+DataAnalytics/wwwroot/reports/
+
+## Local configuration / secrets
+appsettings.Local.json
+appsettings.*.Local.json
+*.Development.json.user
+
+## Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+## OS files
+Thumbs.db
+.DS_Store

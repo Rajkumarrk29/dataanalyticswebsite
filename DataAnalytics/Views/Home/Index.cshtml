@@ -1,0 +1,59 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PageTitle"] = "Executive Dashboard";
+}
+
+<section class="kpi-grid">
+    <div class="kpi-card"><span>Total Revenue</span><strong>@Model.TotalRevenue.ToString("C0")</strong></div>
+    <div class="kpi-card"><span>Total Profit</span><strong>@Model.TotalProfit.ToString("C0")</strong></div>
+    <div class="kpi-card"><span>Total Expenses</span><strong>@Model.TotalExpenses.ToString("C0")</strong></div>
+    <div class="kpi-card"><span>Profit Margin</span><strong>@Model.ProfitMargin.ToString("N1")%</strong></div>
+    <div class="kpi-card"><span>Growth</span><strong>@Model.GrowthPercentage.ToString("N1")%</strong></div>
+</section>
+
+<section class="content-grid mt-4">
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Revenue Trend</h2>
+            <a class="btn btn-sm btn-primary" asp-controller="Datasets" asp-action="Index">Upload data</a>
+        </div>
+        <canvas id="revenueTrend" height="120"></canvas>
+    </div>
+    <div class="panel">
+        <div class="panel-heading"><h2>AI Insights</h2></div>
+        <div class="insight-list">
+            @foreach (var insight in Model.Insights)
+            {
+                <article>@insight</article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="panel mt-4">
+    <div class="panel-heading"><h2>Recent Datasets</h2><span>@Model.TotalDatasets uploaded</span></div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Uploaded</th><th>Rows</th><th>Columns</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var dataset in Model.RecentDatasets)
+            {
+                <tr>
+                    <td><a asp-controller="Datasets" asp-action="Details" asp-route-id="@dataset.Id">@dataset.Name</a></td>
+                    <td>@dataset.UploadDateUtc.ToLocalTime().ToString("g")</td>
+                    <td>@dataset.TotalRows</td>
+                    <td>@dataset.TotalColumns</td>
+                    <td><span class="badge text-bg-success">@dataset.Status</span></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        renderLineChart('revenueTrend', @Html.Raw(Model.RevenueTrendJson), 'Revenue');
+    </script>
+}

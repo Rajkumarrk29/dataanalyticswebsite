@@ -1,0 +1,42 @@
+@model IReadOnlyList<Dataset>
+@{
+    ViewData["Title"] = "Datasets";
+}
+
+<section class="panel">
+    <form asp-action="Upload" method="post" enctype="multipart/form-data" class="upload-zone">
+        <input class="form-control" type="file" name="files" multiple accept=".csv,.xlsx" />
+        <button class="btn btn-primary" type="submit">Upload datasets</button>
+    </form>
+</section>
+
+<section class="panel mt-4">
+    <div class="panel-heading"><h2>Dataset Management</h2></div>
+    <div class="table-responsive">
+        <table class="table data-table align-middle">
+            <thead>
+                <tr><th>Dataset Name</th><th>Upload Date</th><th>Total Rows</th><th>Total Columns</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var dataset in Model)
+            {
+                <tr>
+                    <td>@dataset.Name</td>
+                    <td>@dataset.UploadDateUtc.ToLocalTime().ToString("g")</td>
+                    <td>@dataset.TotalRows</td>
+                    <td>@dataset.TotalColumns</td>
+                    <td><span class="badge text-bg-info">@dataset.Status</span></td>
+                    <td class="actions">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@dataset.Id">View</a>
+                        <a class="btn btn-sm btn-outline-success" asp-controller="Analytics" asp-action="Index" asp-route-id="@dataset.Id">Analyze</a>
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Download" asp-route-id="@dataset.Id">Download</a>
+                        <form asp-action="Delete" asp-route-id="@dataset.Id" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

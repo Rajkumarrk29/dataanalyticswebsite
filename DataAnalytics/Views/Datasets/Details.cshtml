@@ -1,0 +1,29 @@
+@model DatasetPreviewViewModel
+@{
+    ViewData["Title"] = Model.Dataset.Name;
+    ViewData["PageTitle"] = "Data Preview";
+}
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>@Model.Dataset.Name</h2>
+        <a class="btn btn-sm btn-primary" asp-controller="Analytics" asp-action="Index" asp-route-id="@Model.Dataset.Id">Analyze</a>
+    </div>
+    <div class="metadata-grid">
+        @foreach (var column in Model.Dataset.Columns.OrderBy(x => x.Ordinal))
+        {
+            <div><strong>@column.Name</strong><span>@column.DataType</span></div>
+        }
+    </div>
+    <div class="table-responsive mt-4">
+        <table class="table data-table table-sm">
+            <thead><tr>@foreach (var column in Model.Columns) { <th>@column</th> }</tr></thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>@foreach (var column in Model.Columns) { <td>@row.GetValueOrDefault(column)</td> }</tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,104 @@
+@model AnalyticsDashboardViewModel
+@{
+    ViewData["Title"] = "Analytics";
+}
+
+<form class="panel mb-4" method="get">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-8">
+            <label class="form-label">Dataset</label>
+            <select class="form-select" name="id">
+                @foreach (var dataset in Model.Datasets)
+                {
+                    <option value="@dataset.Id" selected="@(Model.Dataset?.Id == dataset.Id)">@dataset.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Open analytics</button></div>
+    </div>
+</form>
+
+@if (Model.Dataset is null)
+{
+    <section class="panel empty-state">Upload a dataset to begin analysis.</section>
+}
+else
+{
+    <section class="kpi-grid">
+        <div class="kpi-card"><span>Revenue</span><strong>@Model.Kpis.GetValueOrDefault("TotalRevenue").ToString("C0")</strong></div>
+        <div class="kpi-card"><span>Profit</span><strong>@Model.Kpis.GetValueOrDefault("TotalProfit").ToString("C0")</strong></div>
+        <div class="kpi-card"><span>Expenses</span><strong>@Model.Kpis.GetValueOrDefault("TotalExpenses").ToString("C0")</strong></div>
+        <div class="kpi-card"><span>Margin</span><strong>@Model.Kpis.GetValueOrDefault("ProfitMargin").ToString("N1")%</strong></div>
+        <div class="kpi-card"><span>Growth</span><strong>@Model.Kpis.GetValueOrDefault("GrowthPercentage").ToString("N1")%</strong></div>
+    </section>
+
+    <section class="content-grid mt-4">
+        <div class="panel"><div class="panel-heading"><h2>Revenue Trend</h2></div><canvas id="trendChart"></canvas></div>
+        <div class="panel"><div class="panel-heading"><h2>Category Breakdown</h2></div><canvas id="categoryChart"></canvas></div>
+        <div class="panel"><div class="panel-heading"><h2>Department Performance</h2></div><canvas id="departmentChart"></canvas></div>
+        <div class="panel"><div class="panel-heading"><h2>Profit vs Revenue</h2></div><canvas id="scatterChart"></canvas></div>
+    </section>
+
+    <section class="content-grid mt-4">
+        <div class="panel">
+            <div class="panel-heading"><h2>Dynamic Chart Builder</h2></div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label visually-hidden" for="xAxis">X Axis</label>
+                    <select id="xAxis" class="form-select">
+                        @foreach (var column in Model.TextColumns.Concat(Model.DateColumns).Distinct())
+                        {
+                            <option value="@column">@column</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label visually-hidden" for="yAxis">Y Axis</label>
+                    <select id="yAxis" class="form-select">
+                        @foreach (var column in Model.NumericColumns)
+                        {
+                            <option value="@column">@column</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2"><select id="aggregation" class="form-select"><option value="sum">Sum</option><option value="avg">Average</option><option value="count">Count</option><option value="min">Min</option><option value="max">Max</option></select></div>
+                <div class="col-md-2"><select id="chartType" class="form-select"><option value="bar">Bar</option><option value="line">Line</option><option value="pie">Pie</option><option value="doughnut">Doughnut</option><option value="scatter">Scatter</option></select></div>
+                <div class="col-md-2"><button class="btn btn-primary w-100" id="buildChart" type="button">Generate</button></div>
+            </div>
+            @if (!Model.TextColumns.Any() || !Model.NumericColumns.Any())
+            {
+                <div class="empty-state mt-4">This dataset needs at least one category/date column and one numeric column for dynamic charts.</div>
+            }
+            <canvas class="mt-4" id="builderChart"></canvas>
+        </div>
+        <div class="panel">
+            <div class="panel-heading"><h2>AI Insights</h2></div>
+            <div class="insight-list">
+                @foreach (var insight in Model.Insights) { <article>@insight</article> }
+            </div>
+            @if (Model.Forecast is not null)
+            {
+                <div class="forecast-box mt-3"><strong>@Model.Forecast.Range forecast</strong><span>@Model.Forecast.Summary Confidence: @Model.Forecast.ConfidenceLevel%</span></div>
+            }
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        renderLineChart('trendChart', @Html.Raw(Model.RevenueTrendJson), 'Revenue');
+        renderBarChart('departmentChart', @Html.Raw(Model.DepartmentPerformanceJson), 'Profit');
+        renderPieChart('categoryChart', @Html.Raw(Model.CategoryBreakdownJson));
+        renderScatterChart('scatterChart', @Html.Raw(Model.ScatterJson));
+        async function buildDynamicChart() {
+            const payload = { datasetId: @((Model.Dataset?.Id ?? 0)), xAxis: $('#xAxis').val(), yAxis: $('#yAxis').val(), aggregation: $('#aggregation').val(), chartType: $('#chartType').val() };
+            if (!payload.datasetId || !payload.xAxis || !payload.yAxis) {
+                return;
+            }
+            const response = await fetch('/Analytics/BuildChart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            renderBuilderChart('builderChart', await response.json(), payload.chartType);
+        }
+        $('#buildChart').on('click', buildDynamicChart);
+        buildDynamicChart();
+    </script>
+}

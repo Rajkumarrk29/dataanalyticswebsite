@@ -1,0 +1,25 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "InsightFlow123!"
+    ports:
+      - "1433:1433"
+  insightflow:
+    build: ./DataAnalytics
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=InsightFlowAnalytics;User Id=sa;Password=InsightFlow123!;TrustServerCertificate=True"
+    ports:
+      - "8080:8080"
+  forecasting:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./DataAnalytics/python-service:/app
+    command: sh -c "pip install -r requirements.txt && uvicorn app:app --host 0.0.0.0 --port 8001"
+    ports:
+      - "8001:8001"
